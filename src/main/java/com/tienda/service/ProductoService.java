@@ -11,6 +11,7 @@ import org.springframework.web.multipart.MultipartFile;
  public ProductoService(ProductoRepository r,FirebaseStorageService s){repository=r;storage=s;}
  @Transactional(readOnly=true) public List<Producto> getProductos(boolean activo){return activo?repository.findByActivoTrue():repository.findAll();}
  @Transactional(readOnly=true) public Optional<Producto> getProducto(Integer id){return repository.findById(id);}
+ @Transactional(readOnly=true) public List<Producto> getProductosPorCategoria(Integer id){return repository.findByCategoriaIdCategoriaAndActivoTrue(id);}
  @Transactional public void save(Producto p,MultipartFile f){p=repository.save(p);if(f!=null&&!f.isEmpty())try{p.setRutaImagen(storage.uploadImage(f,"producto",p.getIdProducto()));repository.save(p);}catch(IOException e){throw new IllegalStateException(e);}}
  @Transactional public void delete(Integer id){repository.deleteById(id);}
 }
